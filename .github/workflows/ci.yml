@@ -8,16 +8,16 @@ permissions:
 jobs:
   check:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        scale: ['1', '1.25', '2']
+        # Avoid hosted macOS ARM queue cancellations. Reuse each runner for all scales.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       QT_QPA_PLATFORM: offscreen
-      QT_SCALE_FACTOR: ${{ matrix.scale }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - if: runner.os == 'Linux'
@@ -26,11 +26,18 @@ jobs:
       - run: python -m pip check
       - run: python scripts/validate.py
       - run: ruff check .
-      - run: python -m pytest -q
-      - if: runner.os == 'Linux' && matrix.scale == '1'
+      - name: Test at 100%, 125% and 200% in separate Qt processes
+        shell: bash
+        run: |
+          for scale in 1 1.25 2; do
+            echo "::group::QT_SCALE_FACTOR=$scale"
+            QT_SCALE_FACTOR="$scale" python -m pytest -q
+            echo "::endgroup::"
+          done
+      - if: runner.os == 'Linux'
         run: python -m examples.capture
-      - if: runner.os == 'Linux' && matrix.scale == '1'
-        uses: actions/upload-artifact@v4
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
         with:
           name: linux-render
           path: artifacts/*.png
@@ -42,7 +49,7 @@ jobs:
       contents: write
     concurrency: release-${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Publish a changed version once
