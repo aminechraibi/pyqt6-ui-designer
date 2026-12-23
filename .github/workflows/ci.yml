@@ -1,0 +1,63 @@
+name: Checks and release
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        scale: ['1', '1.25', '2']
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_SCALE_FACTOR: ${{ matrix.scale }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
+      - run: python scripts/validate.py
+      - run: ruff check .
+      - run: python -m pytest -q
+      - if: runner.os == 'Linux' && matrix.scale == '1'
+        run: python -m examples.capture
+      - if: runner.os == 'Linux' && matrix.scale == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-render
+          path: artifacts/*.png
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish a changed version once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if git cat-file -e "$BEFORE:VERSION" 2>/dev/null; then
+            if git diff --quiet "$BEFORE" HEAD -- VERSION; then exit 0; fi
+          fi
+          tag="v$(tr -d '\r\n' < VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            test "$(git rev-list -1 "$tag")" = "$GITHUB_SHA"
+          fi
+          awk '/^## / && ++n==2 {exit} n==1' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,94 +1,75 @@
-# PyQt6 UI Designer Skill
+# PyQt6 UI Designer · Modern Python desktop interfaces
 
-A Claude skill for designing and refining **modern PyQt6 desktop interfaces** with a consistent visual system, light/dark themes, and production-ready QSS.
+[![CI](https://github.com/aminechraibi/pyqt6-ui-designer/actions/workflows/ci.yml/badge.svg)](https://github.com/aminechraibi/pyqt6-ui-designer/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/)
+[![PyQt6 Widgets](https://img.shields.io/badge/PyQt6-Widgets-176f49)](https://www.riverbankcomputing.com/software/pyqt/)
 
-This repository is built around a **`SKILL.md`** file and supporting design references:
+An AI coding skill for building a Python GUI or improving an existing PyQt6 application. It pairs a desktop UI/UX workflow with runnable Qt Widgets, Qt Style Sheets (QSS) and interaction tests. Use it for editors, utilities, settings dialogs, data browsers and dashboards.
 
-- `references/design_tokens.md` — canonical colors, typography, spacing, radius, and elevation
-- `references/qss_patterns.md` — reusable QSS patterns for PyQt6 widgets and theme states
-- `references/component_library.md` — ready-made component patterns for common UI blocks
+| Light theme | Dark mode |
+| --- | --- |
+| [![Light PyQt6 business overview with revenue chart, sales channels and recent orders](docs/screenshots/light.png)](docs/screenshots/light.png) | [![Dark PyQt6 dashboard with navy sidebar, sparklines and monthly goal](docs/screenshots/dark.png)](docs/screenshots/dark.png) |
 
-## What this skill is for
+Windows Qt Widgets captures of the included Folio Studio showcase. Select an image for the full view. The dashboard uses illustrative data.
 
-Use this skill whenever you need to:
+| Standalone export utility | Controls in dark mode |
+| --- | --- |
+| [![Export preferences with a slider, radio group and switch](docs/screenshots/utility.png)](docs/screenshots/utility.png) | [![PyQt6 dark controls and semantic badges](docs/screenshots/controls-dark.png)](docs/screenshots/controls-dark.png) |
 
-- build a new PyQt6 UI
-- improve an existing PyQt6 interface
-- modernize a window, sidebar, table, form, card, modal, or settings panel
-- add light/dark theme support
-- apply a clean enterprise look with rounded shapes, subtle depth, and modern icons
-- write or refine QSS stylesheets for PyQt6 widgets
+Explore [project search and status badges](docs/screenshots/projects.png), [the activity tree](docs/screenshots/activity.png) and [inline form validation](docs/screenshots/validation.png).
 
-## What it does
+## Install the skill
 
-The skill acts as a **PyQt6 UI design assistant**. It does not just generate code; it guides the design process so interfaces stay consistent and professional.
+Clone into a skills directory supported by your assistant. For a project in Claude Code, run this from the project root.
 
-It focuses on:
-
-- token-based design decisions
-- 4px spacing discipline
-- light and dark theme parity
-- consistent component styling
-- modern icon usage
-- clean layout hierarchy
-- reusable PyQt6 patterns
-- Context7 MCP lookups for PyQt6 API accuracy when needed
-
-## Included structure
-
-```text
-SKILL.md
-references/
-├── component_library.md
-├── design_tokens.md
-└── qss_patterns.md
+```sh
+git clone https://github.com/aminechraibi/pyqt6-ui-designer.git .claude/skills/pyqt6-ui-designer
 ```
 
-## Core design rules
+For Codex use `.agents/skills/pyqt6-ui-designer` as the destination. Keep the entire directory together and reload your assistant. The [workflow](SKILL.md) works without Python dependencies. Running the examples requires PyQt6.
 
-- Use the token values from `design_tokens.md`
-- Keep spacing on a 4px grid
-- Provide both light and dark variants
-- Prefer subtle borders and soft depth over heavy shadows
-- Keep typography consistent
-- Style all interactive states: default, hover, pressed, focus, disabled
-- Use modern icons where appropriate
-- Keep layouts clean, readable, and responsive
+## Try a design task
 
-## How the skill should be used
+- “Use pyqt6-ui-designer to build a distraction-free Markdown editor with a collapsible outline and system theme support.”
+- “Refresh this existing settings dialog. Preserve its signals and saved preferences, fix clipping at 150% scaling and test keyboard navigation.”
+- “Add filtering to my model/view table and keep sorting consistent across pages.”
 
-When Claude receives a PyQt6 UI request, the skill should:
+## Explore the components
 
-1. Read the design tokens first
-2. Apply the QSS patterns
-3. Reuse the component library when relevant
-4. Use Context7 MCP for PyQt6 details if needed
-5. Return clean, modular, ready-to-use Python code
+- [Layout and typography](references/design_tokens.md) covers adaptive navigation, long labels, RTL and high-DPI displays.
+- [Qt Stylesheets](references/qss_patterns.md) shares palette roles across themes, SVG icons and interaction states.
+- [Component library](references/component_library.md) includes validated forms, a command palette, tree and table views, a dock inspector, bar charts and feedback patterns.
 
-## Good fits
+From the cloned directory, create and activate a virtual environment with Python 3.10+ on Windows, Linux or macOS. The examples target PyQt6 6.6 or later within Qt 6.
 
-- dashboard UIs
-- admin panels
-- settings screens
-- forms and data entry views
-- data tables and filters
-- sidebar-based app shells
-- theme refreshes and UI polish
+```sh
+python -m pip install -r requirements.txt
+python -m examples.showcase
+```
 
-## Example use cases
+Run `python -m examples.export` for a standalone utility without dashboard navigation. Test export simulates progress and writes no files.
 
-- “Make this PyQt6 window look modern.”
-- “Add a dark mode sidebar.”
-- “Refine this table and toolbar.”
-- “Style my buttons and inputs consistently.”
-- “Generate a professional app shell with cards and navigation.”
+Try Ctrl+K for commands, Ctrl+B for navigation and the standard Find shortcut for search. On macOS use Command in place of Ctrl. Use the three-dot menu to switch to compact spacing. Settings are held in memory for the preview.
 
-## Notes
+## Test and review
 
-This skill is intended to improve the look and usability of PyQt6 applications without changing their core purpose. It helps keep design choices consistent across the whole app.
+```sh
+python -m pip install -r requirements-dev.txt
+python scripts/validate.py
+ruff check .
+python -m pytest -q
+python -m examples.capture --output artifacts/baseline
+python -m examples.capture --output artifacts/current --compare artifacts/baseline
+```
 
----
+Review the first capture before accepting it. Repeat the last command after changes in the same rendering environment. Pixel comparisons include the compact layout, activity and settings. See the [visual review checklist](references/validation.md) for scaling and accessibility checks.
 
-## License
+## Releases
 
-Add your preferred license here.
+[VERSION](VERSION) drives release tags. Update it with the [changelog](CHANGELOG.md) using SemVer. A push to main that changes the version runs the [CI matrix](.github/workflows/ci.yml) before creating a GitHub release. See [keyword research](docs/discovery.md) for repository naming and discovery sources.
+
+## Support
+
+Found this useful? A coffee goes a long way ☕
+
+<a href='https://ko-fi.com/P5P21ZQGK2' target='_blank'><img height='72' style='border:0px;height:72px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
