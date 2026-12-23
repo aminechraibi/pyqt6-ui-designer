@@ -1,6 +1,31 @@
+# Local environments and secrets
 .venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python caches and test output
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-*.pyc
+.mypy_cache/
+*.py[cod]
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Generated builds and local screenshot comparisons
+build/
+dist/
+*.egg-info/
 artifacts/
+
+# Editor and desktop metadata
+.idea/
+*.user
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
