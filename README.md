@@ -20,7 +20,9 @@ Explore [project search and status badges](docs/screenshots/projects.png), [the 
 
 ## Install the skill
 
-### Claude Code · All projects
+### Manual installation
+
+#### Claude Code · All projects
 
 **Replace `YOUR_USERNAME` with your local account name on Windows, Linux or macOS.** Leave `aminechraibi` in the GitHub URL unchanged. If your home directory is in a different location, use its full path. Run only the command for your operating system.
 
@@ -42,7 +44,7 @@ git clone https://github.com/aminechraibi/pyqt6-ui-designer.git "/home/YOUR_USER
 git clone https://github.com/aminechraibi/pyqt6-ui-designer.git "/Users/YOUR_USERNAME/.claude/skills/pyqt6-ui-designer"
 ```
 
-### Single project
+#### Single project
 
 For Claude Code, run this command from your project's root directory.
 
@@ -50,7 +52,30 @@ For Claude Code, run this command from your project's root directory.
 git clone https://github.com/aminechraibi/pyqt6-ui-designer.git .claude/skills/pyqt6-ui-designer
 ```
 
-For Codex use `.agents/skills/pyqt6-ui-designer` as the destination. Keep the entire directory together and reload your assistant. The [workflow](SKILL.md) works without Python dependencies. Running the examples requires PyQt6.
+For Codex use `.agents/skills/pyqt6-ui-designer` as the destination. Keep the entire directory together and reload your assistant.
+
+### AI installation
+
+Copy this prompt into an AI coding assistant with terminal access on your computer. It resolves your home directory automatically.
+
+```text
+Install the pyqt6-ui-designer skill for my current user across all projects.
+Use https://github.com/aminechraibi/pyqt6-ui-designer.git as the source.
+
+1. Detect my operating system and resolve my actual home directory.
+2. For Claude Code, use .claude/skills/pyqt6-ui-designer under my home
+   directory. For Codex, use .agents/skills/pyqt6-ui-designer under it.
+   If you cannot identify which assistant I use, ask me which one to target.
+3. Resolve the full destination path and create the parent folders if needed.
+   If the destination already exists, inspect it and report what you found.
+   Do not overwrite files or discard local changes.
+4. For a new installation, clone the entire repository into that destination.
+5. Verify that SKILL.md, references, assets and examples are present.
+   Report the full installation path, the version from VERSION and how
+   to reload the assistant and try the skill.
+```
+
+The [workflow](SKILL.md) works without Python dependencies. Running the examples requires PyQt6.
 
 ## Try a design task
 
