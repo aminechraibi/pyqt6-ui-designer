@@ -20,7 +20,31 @@ Explore [project search and status badges](docs/screenshots/projects.png), [the 
 
 ## Install the skill
 
-Clone into a skills directory supported by your assistant. For a project in Claude Code, run this from the project root.
+### Claude Code · All projects
+
+**Replace `YOUR_USERNAME` with your local account name on Windows, Linux or macOS.** Leave `aminechraibi` in the GitHub URL unchanged. If your home directory is in a different location, use its full path. Run only the command for your operating system.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/aminechraibi/pyqt6-ui-designer.git "C:\Users\YOUR_USERNAME\.claude\skills\pyqt6-ui-designer"
+```
+
+**Linux**
+
+```sh
+git clone https://github.com/aminechraibi/pyqt6-ui-designer.git "/home/YOUR_USERNAME/.claude/skills/pyqt6-ui-designer"
+```
+
+**macOS**
+
+```sh
+git clone https://github.com/aminechraibi/pyqt6-ui-designer.git "/Users/YOUR_USERNAME/.claude/skills/pyqt6-ui-designer"
+```
+
+### Single project
+
+For Claude Code, run this command from your project's root directory.
 
 ```sh
 git clone https://github.com/aminechraibi/pyqt6-ui-designer.git .claude/skills/pyqt6-ui-designer
